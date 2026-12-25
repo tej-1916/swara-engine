@@ -1,5 +1,9 @@
 # SWARA
 
+<p align="center">
+  <img src="assets/swara-poster.png" alt="SWARA — Make up a word. Teach it to AI." width="540" />
+</p>
+
 **Don't learn the AI's language. Let AI learn yours.**
 
 SWARA is an experimental speech AI engine for learning unfamiliar spoken vocabulary from a few human demonstrations and interpreting new combinations of learned words.

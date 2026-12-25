@@ -1,28 +1,24 @@
-# Phase 00 — Sarvam AI Integration Strategy
+# Phase 00/01A — Sarvam AI Integration Strategy & Verified Specs
 
-> **Verification Constraint:** Public capabilities below were verified from `docs.sarvam.ai` web documentation (`2026-12-26`). **Live API key validity, Beta Testers track quota, and private beta models have NOT yet been verified via live HTTP execution** and are tracked as an open Phase 03 blocker in `docs/DEFECT_TRACKER.md`.
+> **Verification Constraint (`2026-12-26`):** Public API specifications below were verified from `docs.sarvam.ai`. **Live API key execution could not run in the agent subshell because `SARVAM_API_KEY` was absent from the inherited process environment (`BLK-001`).** Live verification commands are documented in `docs/PHASE_01A.md`.
 
 ## 1. Confirmed Public Docs vs. Unverified Beta Assumptions
 
 | Item | Status | Verified Documentation (`docs.sarvam.ai`) | Assumption Guardrail |
 | :--- | :--- | :--- | :--- |
-| **STT: `saaras:v4`** | **Documented (Public API)** | `POST https://api.sarvam.ai/speech-to-text` (<=30 s), Batch (<=2 h, diarization), WebSocket `wss://api.sarvam.ai/speech-to-text/ws`, Python SDK `sarvamai>=0.1.50`. 22 Indic languages + `en-IN`; `transcribe`, `translate`, `verbatim`, `translit`, `codemix` modes; `keyterms` (<=50 terms, <=64 chars). Legacy `saarika:*` & `saaras:v3` superseded. | Do **not** assume keyterms teach acoustic prototypes for unwritten/coined phonemes—verify empirically in B4. |
-| **TTS: `bulbul:v4-flash`, `bulbul:v3`** | **Documented (Public API)** | `bulbul:v4-flash`: `<250 ms` TTFA, 200+ persona voices, 11 languages (`hi-IN`, `bn-IN`, `ta-IN`, `te-IN`, `gu-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `pa-IN`, `od-IN`, `en-IN`), prosody controls. | Synthetic speech evaluation is reported **separately** from human speech metrics. |
-| **Translation: `mayura:v1`, `sarvam-translate:v1`** | **Documented (Public API)** | `mayura:v1` (conversational/code-mixed, 10 Indic + EN); `sarvam-translate:v1` (formal, 22 Indic + EN). | Optional UI localization only. |
-| **LLM: `sarvam-105b`, `sarvam-105b-conversations`** | **Documented (Public API)** | `POST /v2/chat/completions`; `sarvam-30b` & `sarvam-m` deprecated/removed on API (`sarvam-30b` open weights remain separate). | Do **not** call deprecated `sarvam-30b`/`sarvam-m` API IDs. |
-| **Beta Testers Private Endpoints / Acoustic Adapter API / Voice Cloning** | **UNVERIFIED — NOT ASSUMED** | No live credentials or private beta endpoints tested yet in this repo. | Must verify API key & account entitlements in Phase 03 before claiming any Beta feature. |
+| **TTS: `bulbul:v4-flash`** | **Implemented in `swara.sarvam.tts` (Live check pending `BLK-001`)** | `POST https://api.sarvam.ai/text-to-speech`; header `api-subscription-key`; JSON fields `text` (<=2,500 chars), `target_language_code`, `model="bulbul:v4-flash"`, `speaker` (`<name>_<lang>_<style>`, default `shubh_enhi_ads`), `pace` (`0.6–1.5`), `speech_sample_rate` (`8000`–`48000`, SWARA uses `16000`), `enable_preprocessing`. Documented rate: `₹2.00 / 1,000 chars` (`bulbul:v3` `₹3.00 / 1,000 chars`). | Persona IDs from v3 and v4 are incompatible. Synthetic TTS eval results MUST be reported strictly separately from real human speech. |
+| **Credits / Errors** | **Documented** | Unified org credit pool; `402` (`insufficient_quota_error`) on empty balance vs `429` on rate limit. No public programmatic balance endpoint verified. | `SarvamTTSClient` halts immediately on `401`/`402`/`403` and enforces local `max_samples_budget=60`. |
+| **STT: `saaras:v4`** | **Documented (Phase 03)** | `POST https://api.sarvam.ai/speech-to-text`, Batch, WS `wss://api.sarvam.ai/speech-to-text/ws`; 22 Indic langs + `en-IN`; `transcribe`/`translate`/`verbatim`/`translit`/`codemix`; `keyterms` (<=50). | Legacy `saarika:*` & `saaras:v3` superseded. Keyterms do not learn acoustic prototypes for unwritten sounds. |
+| **Translation: `mayura:v1`, `sarvam-translate:v1`** | **Documented (Optional)** | `mayura:v1` (10 Indic + EN conversational); `sarvam-translate:v1` (22 Indic + EN formal). | Optional UI localization only. |
+| **LLM: `sarvam-105b`, `sarvam-105b-conversations`** | **Documented (Optional)** | `POST /v2/chat/completions`. `sarvam-30b` & `sarvam-m` removed/deprecated on hosted API. | Never call deprecated model IDs. |
+| **Private Beta Models / Custom Acoustic Adapters / Voice Cloning** | **UNVERIFIED — NOT ASSUMED** | No live credentials/entitlements tested in this shell. | Report unavailable rather than inventing access. |
 
-## 2. Proposed Integrations (Strictly Optional, Offline-Safe)
-
-1. **Scientific Baseline B4 (`saaras:v4` Vanilla & Keyterms):**
-   - Benchmark `saaras:v4` (`transcribe` & `translit`) with and without `keyterms` on identical coined-word and Indic test recordings used for SWARA, answering the core README research question.
-2. **Cross-Modal Human-to-Synthetic Evaluation (`bulbul:v4-flash`):**
-   - Enroll words from real human voices, test recognition against `bulbul:v4-flash` voices across Indian accents/genders, and report synthetic accuracy in a dedicated non-human benchmark table.
-   - Optional UI spoken feedback confirming learned/executed commands in Indian languages.
-3. **Multilingual Teaching Intent Helper (`saaras:v4` + `sarvam-105b`):**
-   - Optional helper translating natural spoken instructions (*"when I say Lumo, move right"*) into suggested semantic bindings, while target word audio is still learned locally.
-
-## 3. Security, Privacy & Fallback Controls
-- API key supplied strictly via `SARVAM_API_KEY` environment variable (`.env` gitignored; never logged or committed).
-- Core engine (`swara.core`) runs 100% locally with zero network dependency; if `SARVAM_API_KEY` is absent or API access is unverified, Sarvam UI/eval panels degrade cleanly to explicit `Offline / Unverified` status without blocking the MVP.
-- All verified cloud responses are SHA256-cached locally in gitignored `benchmarks/cache/` to stay within starter credit bounds (`₹100` documented sign-up credits).
+## 2. Implemented Phase 01A Integration (`src/swara/sarvam/tts.py`)
+- Stdlib HTTP (`urllib.request`) — **zero extra dependencies**.
+- Env-only `SARVAM_API_KEY` authentication; redacts secrets from all errors and never writes secrets to cache metadata.
+- Request timeouts (`30 s`), bounded retries (`3`) on `429`/`5xx`/transient network errors with `Retry-After` handling.
+- SHA256 content-addressed cache (`benchmarks/cache/sarvam_tts/`) storing validated, normalized `16 kHz` mono PCM16 WAVs + usage/latency JSON metadata.
+- Budget enforcement (`max_samples_budget=60`, `max_chars_budget=5000`) and estimated INR cost tracking.
+- Verified persona IDs used in `scripts/generate_sarvam_dataset.py`:
+  - Enrollment: `shubh_enhi_ads`, `kavya_hi_conversational`
+  - Evaluation (disjoint): `ishita_hi_devotional`, `simran_en_customer`

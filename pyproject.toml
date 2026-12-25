@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "swara"
+version = "0.1.0"
+description = "Adaptive offline few-shot speech learning and compositional command engine"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "soundfile>=0.12",
+    "pydantic>=2.9",
+]
+
+[project.optional-dependencies]
+neural = [
+    "onnxruntime>=1.19",
+    "psutil>=6.0",
+]
+
+[project.scripts]
+swara = "swara.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.7",
+]
+export = [
+    "torch>=2.5",
+    "transformers>=4.45",
+    "safetensors>=0.4",
+    "huggingface-hub>=0.25",
+    "onnx>=1.16",
+    "onnxscript>=0.1",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/swara"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

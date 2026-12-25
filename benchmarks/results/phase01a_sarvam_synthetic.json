@@ -1,0 +1,2671 @@
+{
+  "schema_version": "1.1",
+  "phase": "01A",
+  "speech_type": "synthetic_sarvam_bulbul_v4_flash",
+  "note": "Synthetic TTS evaluation only (held-out eval split). Report strictly separately from real human speech.",
+  "evaluated_at_utc": "2026-12-25T21:13:11.717504+00:00",
+  "manifest_path": "data/sarvam_eval_v1/manifest.json",
+  "extractor_name": "mfcc-36-cmn",
+  "decoder_config": {
+    "accept_threshold": 0.55,
+    "margin_threshold": 0.05,
+    "unk_frame_score": 0.45,
+    "transition_penalty": 0.45,
+    "stay_penalty": 0.05,
+    "skip_penalty": 0.1,
+    "dtw_weight": 0.75,
+    "min_warp_ratio": 0.45,
+    "max_warp_ratio": 2.25,
+    "min_segment_frames": 10
+  },
+  "speaker_disjoint_verified": true,
+  "enroll_speakers": [
+    "kavya_hi_conversational",
+    "shubh_enhi_ads"
+  ],
+  "eval_speakers": [
+    "ishita_hi_devotional",
+    "simran_en_customer"
+  ],
+  "sarvam_usage": {
+    "api_calls": 58,
+    "failed_calls": 0,
+    "cache_hits": 0,
+    "chars_billed_est": 321,
+    "chars_cached": 0,
+    "estimated_cost_inr": 0.6420000000000003,
+    "retries": 0,
+    "total_api_latency_ms": 16447.894553003607
+  },
+  "conditions": {
+    "1shot_base": {
+      "overall": {
+        "n": 27,
+        "overall_accuracy": 0.48148148148148145,
+        "known_word_token_accuracy": 0.8333333333333334,
+        "compositional_exec_accuracy": 0.13333333333333333,
+        "unknown_rejection_rate": 1.0,
+        "mean_margin": 0.4624440854215952,
+        "latency_ms_p50": 13.588797000011255,
+        "latency_ms_p95": 20.964893299878895,
+        "latency_ms_max": 21.92077000017889
+      },
+      "by_language": {
+        "en-IN": {
+          "n": 9,
+          "overall_accuracy": 0.4444444444444444,
+          "known_word_token_accuracy": 1.0,
+          "compositional_exec_accuracy": 0.0,
+          "unknown_rejection_rate": 1.0,
+          "mean_margin": 0.6781807726370992,
+          "latency_ms_p50": 13.899657999900228,
+          "latency_ms_p95": 20.84886800021195,
+          "latency_ms_max": 21.92077000017889
+        },
+        "hi-IN": {
+          "n": 9,
+          "overall_accuracy": 0.3333333333333333,
+          "known_word_token_accuracy": 0.5,
+          "compositional_exec_accuracy": 0.0,
+          "unknown_rejection_rate": 1.0,
+          "mean_margin": 0.21525039178133004,
+          "latency_ms_p50": 14.096598999458365,
+          "latency_ms_p95": 20.384359399940877,
+          "latency_ms_max": 21.012334999795712
+        },
+        "te-IN": {
+          "n": 9,
+          "overall_accuracy": 0.6666666666666666,
+          "known_word_token_accuracy": 1.0,
+          "compositional_exec_accuracy": 0.4,
+          "unknown_rejection_rate": 1.0,
+          "mean_margin": 0.4939010918463564,
+          "latency_ms_p50": 12.569651999911002,
+          "latency_ms_p95": 20.25764280006115,
+          "latency_ms_max": 20.85419600007299
+        }
+      }
+    },
+    "3shot_base": {
+      "overall": {
+        "n": 27,
+        "overall_accuracy": 0.7037037037037037,
+        "known_word_token_accuracy": 1.0,
+        "compositional_exec_accuracy": 0.4666666666666667,
+        "unknown_rejection_rate": 1.0,
+        "mean_margin": 0.45858563123169843,
+        "latency_ms_p50": 32.22504800032766,
+        "latency_ms_p95": 44.74390429995765,
+        "latency_ms_max": 46.94491400005063
+      },
+      "by_language": {
+        "en-IN": {
+          "n": 9,
+          "overall_accuracy": 0.6666666666666666,
+          "known_word_token_accuracy": 1.0,
+          "compositional_exec_accuracy": 0.4,
+          "unknown_rejection_rate": 1.0,
+          "mean_margin": 0.4476867887052784,
+          "latency_ms_p50": 32.04558400011592,
+          "latency_ms_p95": 42.229666800267296,
+          "latency_ms_max": 46.00621999998111
+        },
+        "hi-IN": {
+          "n": 9,
+          "overall_accuracy": 0.7777777777777778,
+          "known_word_token_accuracy": 1.0,
+          "compositional_exec_accuracy": 0.6,
+          "unknown_rejection_rate": 1.0,
+          "mean_margin": 0.4263078734425751,
+          "latency_ms_p50": 31.27924399996118,
+          "latency_ms_p95": 38.9127397997072,
+          "latency_ms_max": 39.41088099963963
+        },
+        "te-IN": {
+          "n": 9,
+          "overall_accuracy": 0.6666666666666666,
+          "known_word_token_accuracy": 1.0,
+          "compositional_exec_accuracy": 0.4,
+          "unknown_rejection_rate": 1.0,
+          "mean_margin": 0.5017622315472419,
+          "latency_ms_p50": 34.47195700027805,
+          "latency_ms_p95": 44.88634879999154,
+          "latency_ms_max": 46.94491400005063
+        }
+      }
+    },
+    "3shot_with_confusable": {
+      "overall": {
+        "n": 30,
+        "overall_accuracy": 0.6,
+        "known_word_token_accuracy": 1.0,
+        "compositional_exec_accuracy": 0.4,
+        "unknown_rejection_rate": 1.0,
+        "mean_margin": 0.34782897598661916,
+        "latency_ms_p50": 37.622404000103415,
+        "latency_ms_p95": 52.27446594976754,
+        "latency_ms_max": 55.870034999315976
+      },
+      "by_language": {
+        "en-IN": {
+          "n": 10,
+          "overall_accuracy": 0.6,
+          "known_word_token_accuracy": 1.0,
+          "compositional_exec_accuracy": 0.4,
+          "unknown_rejection_rate": 1.0,
+          "mean_margin": 0.3710031892643894,
+          "latency_ms_p50": 36.99079349962631,
+          "latency_ms_p95": 52.04761735003558,
+          "latency_ms_max": 52.915926999958174
+        },
+        "hi-IN": {
+          "n": 10,
+          "overall_accuracy": 0.7,
+          "known_word_token_accuracy": 1.0,
+          "compositional_exec_accuracy": 0.6,
+          "unknown_rejection_rate": 1.0,
+          "mean_margin": 0.4263078734425751,
+          "latency_ms_p50": 34.72426149983221,
+          "latency_ms_p95": 43.58358434960792,
+          "latency_ms_max": 44.3792369997027
+        },
+        "te-IN": {
+          "n": 10,
+          "overall_accuracy": 0.5,
+          "known_word_token_accuracy": 1.0,
+          "compositional_exec_accuracy": 0.2,
+          "unknown_rejection_rate": 1.0,
+          "mean_margin": 0.2461758652528931,
+          "latency_ms_p50": 42.0319365002797,
+          "latency_ms_p95": 53.89922534941433,
+          "latency_ms_max": 55.870034999315976
+        }
+      }
+    }
+  },
+  "vocabulary_interference_3shot": {
+    "known_word_accuracy_delta": 0.0,
+    "mean_margin_delta": -0.11075665524507927,
+    "compositional_exec_delta": -0.06666666666666665
+  },
+  "peak_rss_mb": 117.08984375,
+  "trials": [
+    {
+      "sample_id": "en-IN_isolated_action_1",
+      "language_code": "en-IN",
+      "category": "isolated_action",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "act_en"
+      ],
+      "expected_actions": [
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.6139430743455886,
+      "ast_repr": "action(move_right)",
+      "latency_ms": 16.098920000331418,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.574607516656751,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "en-IN_isolated_modifier_2",
+      "language_code": "en-IN",
+      "category": "isolated_modifier",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_en"
+      ],
+      "decoded_tokens": [
+        "mod_en"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "parse_error: Postfix modifier 'mod_en' requires a preceding action",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 11.1188860000766,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.7817540286174475,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "en-IN_continuous_combo_3",
+      "language_code": "en-IN",
+      "category": "continuous_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "act_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 13.899657999900228,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "en-IN_continuous_combo_4",
+      "language_code": "en-IN",
+      "category": "continuous_combo",
+      "speaker": "simran_en_customer",
+      "pace": 1.08,
+      "expected_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 17.91410000078031,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.4694628952600455,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "en-IN_reversed_combo_5",
+      "language_code": "en-IN",
+      "category": "reversed_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_en",
+        "mod_en"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 19.24101500026154,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "en-IN_reversed_combo_6",
+      "language_code": "en-IN",
+      "category": "reversed_combo",
+      "speaker": "simran_en_customer",
+      "pace": 0.95,
+      "expected_tokens": [
+        "act_en",
+        "mod_en"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 8.947414999965986,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "en-IN_unknown_word_7",
+      "language_code": "en-IN",
+      "category": "unknown_word",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 4.7487370002272655,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "en-IN_hybrid_known_unknown_8",
+      "language_code": "en-IN",
+      "category": "hybrid_known_unknown",
+      "speaker": "simran_en_customer",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 12.763255999743706,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "en-IN_paused_combo_1",
+      "language_code": "en-IN",
+      "category": "paused_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "act_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 21.92077000017889,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.4509640318651993,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "hi-IN_isolated_action_1",
+      "language_code": "hi-IN",
+      "category": "isolated_action",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 6.0633809998762445,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "hi-IN_isolated_modifier_2",
+      "language_code": "hi-IN",
+      "category": "isolated_modifier",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_hi"
+      ],
+      "decoded_tokens": [
+        "mod_hi"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "parse_error: Postfix modifier 'mod_hi' requires a preceding action",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 12.222121000377228,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.4305007835626601,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "hi-IN_continuous_combo_3",
+      "language_code": "hi-IN",
+      "category": "continuous_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "act_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 15.865802000007534,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "hi-IN_continuous_combo_4",
+      "language_code": "hi-IN",
+      "category": "continuous_combo",
+      "speaker": "simran_en_customer",
+      "pace": 1.08,
+      "expected_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "act_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 14.096598999458365,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "hi-IN_reversed_combo_5",
+      "language_code": "hi-IN",
+      "category": "reversed_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_hi",
+        "mod_hi"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 19.442396000158624,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.20023089312130982,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "hi-IN_reversed_combo_6",
+      "language_code": "hi-IN",
+      "category": "reversed_combo",
+      "speaker": "simran_en_customer",
+      "pace": 0.95,
+      "expected_tokens": [
+        "act_hi",
+        "mod_hi"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 6.416433000595134,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "hi-IN_unknown_word_7",
+      "language_code": "hi-IN",
+      "category": "unknown_word",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 8.420096999543603,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "hi-IN_hybrid_known_unknown_8",
+      "language_code": "hi-IN",
+      "category": "hybrid_known_unknown",
+      "speaker": "simran_en_customer",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 16.120619999128394,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "hi-IN_paused_combo_1",
+      "language_code": "hi-IN",
+      "category": "paused_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "mod_hi",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 21.012334999795712,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "te-IN_isolated_action_1",
+      "language_code": "te-IN",
+      "category": "isolated_action",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "act_te"
+      ],
+      "expected_actions": [
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.6042483250625797,
+      "ast_repr": "action(move_right)",
+      "latency_ms": 16.421076000369794,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.624626914785839,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "te-IN_isolated_modifier_2",
+      "language_code": "te-IN",
+      "category": "isolated_modifier",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_te"
+      ],
+      "decoded_tokens": [
+        "mod_te"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "parse_error: Postfix modifier 'mod_te' requires a preceding action",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 13.588797000011255,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.3631752689068738,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "te-IN_continuous_combo_3",
+      "language_code": "te-IN",
+      "category": "continuous_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.601607373687956,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 19.36281300004339,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.4336250166435949,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "te-IN_continuous_combo_4",
+      "language_code": "te-IN",
+      "category": "continuous_combo",
+      "speaker": "simran_en_customer",
+      "pace": 1.08,
+      "expected_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "act_te"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 11.820510000688955,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "te-IN_reversed_combo_5",
+      "language_code": "te-IN",
+      "category": "reversed_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_te",
+        "mod_te"
+      ],
+      "decoded_tokens": [
+        "act_te",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 12.569651999911002,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "te-IN_reversed_combo_6",
+      "language_code": "te-IN",
+      "category": "reversed_combo",
+      "speaker": "simran_en_customer",
+      "pace": 0.95,
+      "expected_tokens": [
+        "act_te",
+        "mod_te"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 11.447089999819582,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "te-IN_unknown_word_7",
+      "language_code": "te-IN",
+      "category": "unknown_word",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 4.315894000683329,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "te-IN_hybrid_known_unknown_8",
+      "language_code": "te-IN",
+      "category": "hybrid_known_unknown",
+      "speaker": "simran_en_customer",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 11.420093000197085,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "te-IN_paused_combo_1",
+      "language_code": "te-IN",
+      "category": "paused_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.5725813027403571,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 20.85419600007299,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.36317432312518205,
+      "condition": "1shot_base"
+    },
+    {
+      "sample_id": "en-IN_isolated_action_1",
+      "language_code": "en-IN",
+      "category": "isolated_action",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "act_en"
+      ],
+      "expected_actions": [
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.7280387210349242,
+      "ast_repr": "action(move_right)",
+      "latency_ms": 29.62774699972215,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.3724682089054224,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "en-IN_isolated_modifier_2",
+      "language_code": "en-IN",
+      "category": "isolated_modifier",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_en"
+      ],
+      "decoded_tokens": [
+        "mod_en"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "parse_error: Postfix modifier 'mod_en' requires a preceding action",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 21.114198999384826,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.5229053685051344,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "en-IN_continuous_combo_3",
+      "language_code": "en-IN",
+      "category": "continuous_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "act_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 32.04558400011592,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.35767358514775577,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "en-IN_continuous_combo_4",
+      "language_code": "en-IN",
+      "category": "continuous_combo",
+      "speaker": "simran_en_customer",
+      "pace": 1.08,
+      "expected_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.6480011577407516,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 34.25422800046363,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.323928730343039,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "en-IN_reversed_combo_5",
+      "language_code": "en-IN",
+      "category": "reversed_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_en",
+        "mod_en"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "mod_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 36.56483700069657,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.026572916160027105,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "en-IN_reversed_combo_6",
+      "language_code": "en-IN",
+      "category": "reversed_combo",
+      "speaker": "simran_en_customer",
+      "pace": 0.95,
+      "expected_tokens": [
+        "act_en",
+        "mod_en"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "mod_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 32.94526700028655,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.05856370372778674,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "en-IN_unknown_word_7",
+      "language_code": "en-IN",
+      "category": "unknown_word",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 6.848025000181224,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "en-IN_hybrid_known_unknown_8",
+      "language_code": "en-IN",
+      "category": "hybrid_known_unknown",
+      "speaker": "simran_en_customer",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "mod_en",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 20.201653999720293,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "en-IN_paused_combo_1",
+      "language_code": "en-IN",
+      "category": "paused_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.7287620459000269,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 46.00621999998111,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.3758308433663965,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "hi-IN_isolated_action_1",
+      "language_code": "hi-IN",
+      "category": "isolated_action",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "act_hi"
+      ],
+      "expected_actions": [
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.6546790375595999,
+      "ast_repr": "action(move_right)",
+      "latency_ms": 25.86213399990811,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.371229427805151,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "hi-IN_isolated_modifier_2",
+      "language_code": "hi-IN",
+      "category": "isolated_modifier",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_hi"
+      ],
+      "decoded_tokens": [
+        "mod_hi"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "parse_error: Postfix modifier 'mod_hi' requires a preceding action",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 19.705224999597704,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.4813863190799992,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "hi-IN_continuous_combo_3",
+      "language_code": "hi-IN",
+      "category": "continuous_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "act_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 38.165527999808546,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.39944444198161355,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "hi-IN_continuous_combo_4",
+      "language_code": "hi-IN",
+      "category": "continuous_combo",
+      "speaker": "simran_en_customer",
+      "pace": 1.08,
+      "expected_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.5934904404529713,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 31.27924399996118,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.41772915186224213,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "hi-IN_reversed_combo_5",
+      "language_code": "hi-IN",
+      "category": "reversed_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_hi",
+        "mod_hi"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "mod_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 36.39857699999993,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.32581269284089404,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "hi-IN_reversed_combo_6",
+      "language_code": "hi-IN",
+      "category": "reversed_combo",
+      "speaker": "simran_en_customer",
+      "pace": 0.95,
+      "expected_tokens": [
+        "act_hi",
+        "mod_hi"
+      ],
+      "decoded_tokens": [
+        "act_hi",
+        "mod_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.5676893883174463,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 33.032266999725834,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.323106962544911,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "hi-IN_unknown_word_7",
+      "language_code": "hi-IN",
+      "category": "unknown_word",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 17.68165500016039,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "hi-IN_hybrid_known_unknown_8",
+      "language_code": "hi-IN",
+      "category": "hybrid_known_unknown",
+      "speaker": "simran_en_customer",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "mod_hi",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 22.898135000104958,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "hi-IN_paused_combo_1",
+      "language_code": "hi-IN",
+      "category": "paused_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.6533753420625413,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 39.41088099963963,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.3705495722943662,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "te-IN_isolated_action_1",
+      "language_code": "te-IN",
+      "category": "isolated_action",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "act_te"
+      ],
+      "expected_actions": [
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.6729715498744464,
+      "ast_repr": "action(move_right)",
+      "latency_ms": 34.47195700027805,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.64034919418761,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "te-IN_isolated_modifier_2",
+      "language_code": "te-IN",
+      "category": "isolated_modifier",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_te"
+      ],
+      "decoded_tokens": [
+        "mod_te"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "parse_error: Postfix modifier 'mod_te' requires a preceding action",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 23.73794200047996,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.3631752689068738,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "te-IN_continuous_combo_3",
+      "language_code": "te-IN",
+      "category": "continuous_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.601607373687956,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 41.7985009999029,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.34052783846112317,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "te-IN_continuous_combo_4",
+      "language_code": "te-IN",
+      "category": "continuous_combo",
+      "speaker": "simran_en_customer",
+      "pace": 1.08,
+      "expected_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "act_te"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 31.479788999604352,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.318731592942334,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "te-IN_reversed_combo_5",
+      "language_code": "te-IN",
+      "category": "reversed_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_te",
+        "mod_te"
+      ],
+      "decoded_tokens": [
+        "act_te",
+        "act_te",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 36.15527000056318,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "te-IN_reversed_combo_6",
+      "language_code": "te-IN",
+      "category": "reversed_combo",
+      "speaker": "simran_en_customer",
+      "pace": 0.95,
+      "expected_tokens": [
+        "act_te",
+        "mod_te"
+      ],
+      "decoded_tokens": [
+        "act_te",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 38.667663000524044,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.28956801791165804,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "te-IN_unknown_word_7",
+      "language_code": "te-IN",
+      "category": "unknown_word",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 15.843486000449047,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "te-IN_hybrid_known_unknown_8",
+      "language_code": "te-IN",
+      "category": "hybrid_known_unknown",
+      "speaker": "simran_en_customer",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "mod_te",
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 32.22504800032766,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "te-IN_paused_combo_1",
+      "language_code": "te-IN",
+      "category": "paused_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.5725813027403571,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 46.94491400005063,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.36317432312518205,
+      "condition": "3shot_base"
+    },
+    {
+      "sample_id": "en-IN_isolated_action_1",
+      "language_code": "en-IN",
+      "category": "isolated_action",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "act_en"
+      ],
+      "expected_actions": [
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.7280387210349242,
+      "ast_repr": "action(move_right)",
+      "latency_ms": 35.8956969994324,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.21910101002364446,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "en-IN_isolated_modifier_2",
+      "language_code": "en-IN",
+      "category": "isolated_modifier",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_en"
+      ],
+      "decoded_tokens": [
+        "mod_en"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "parse_error: Postfix modifier 'mod_en' requires a preceding action",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 24.208824999732315,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.5229053685051344,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "en-IN_continuous_combo_3",
+      "language_code": "en-IN",
+      "category": "continuous_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "act_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 38.08588999982021,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.11395771269895594,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "en-IN_continuous_combo_4",
+      "language_code": "en-IN",
+      "category": "continuous_combo",
+      "speaker": "simran_en_customer",
+      "pace": 1.08,
+      "expected_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.6480011577407516,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 43.85627699957695,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.21495861057059962,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "en-IN_reversed_combo_5",
+      "language_code": "en-IN",
+      "category": "reversed_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_en",
+        "mod_en"
+      ],
+      "decoded_tokens": [
+        "conf_en",
+        "mod_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_left",
+        "move_left"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.5619260004338095,
+      "ast_repr": "repeat(2, action(move_left))",
+      "latency_ms": 47.36707400024898,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.13131909481450643,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "en-IN_reversed_combo_6",
+      "language_code": "en-IN",
+      "category": "reversed_combo",
+      "speaker": "simran_en_customer",
+      "pace": 0.95,
+      "expected_tokens": [
+        "act_en",
+        "mod_en"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "mod_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 50.98635000013019,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.05856370372778674,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "en-IN_unknown_word_7",
+      "language_code": "en-IN",
+      "category": "unknown_word",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 7.799291000083031,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "en-IN_hybrid_known_unknown_8",
+      "language_code": "en-IN",
+      "category": "hybrid_known_unknown",
+      "speaker": "simran_en_customer",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "mod_en",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 33.774397000343015,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "en-IN_confusable_query_9",
+      "language_code": "en-IN",
+      "category": "confusable_query",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "conf_en"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_left"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 9.72042400007922,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "en-IN_paused_combo_1",
+      "language_code": "en-IN",
+      "category": "paused_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "decoded_tokens": [
+        "mod_en",
+        "act_en"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.7287620459000269,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 52.915926999958174,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.2048022959068695,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "hi-IN_isolated_action_1",
+      "language_code": "hi-IN",
+      "category": "isolated_action",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "act_hi"
+      ],
+      "expected_actions": [
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.6546790375595999,
+      "ast_repr": "action(move_right)",
+      "latency_ms": 33.33346999988862,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.371229427805151,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "hi-IN_isolated_modifier_2",
+      "language_code": "hi-IN",
+      "category": "isolated_modifier",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_hi"
+      ],
+      "decoded_tokens": [
+        "mod_hi"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "parse_error: Postfix modifier 'mod_hi' requires a preceding action",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 23.479181000766403,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.4813863190799992,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "hi-IN_continuous_combo_3",
+      "language_code": "hi-IN",
+      "category": "continuous_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "act_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 42.611119999492075,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.11964669532678573,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "hi-IN_continuous_combo_4",
+      "language_code": "hi-IN",
+      "category": "continuous_combo",
+      "speaker": "simran_en_customer",
+      "pace": 1.08,
+      "expected_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.5934904404529713,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 36.1150529997758,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.09335476960986866,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "hi-IN_reversed_combo_5",
+      "language_code": "hi-IN",
+      "category": "reversed_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_hi",
+        "mod_hi"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "mod_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 41.87320700020791,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.025410029517881405,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "hi-IN_reversed_combo_6",
+      "language_code": "hi-IN",
+      "category": "reversed_combo",
+      "speaker": "simran_en_customer",
+      "pace": 0.95,
+      "expected_tokens": [
+        "act_hi",
+        "mod_hi"
+      ],
+      "decoded_tokens": [
+        "act_hi",
+        "mod_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.5676893883174463,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 37.57470900018234,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.19328206796911707,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "hi-IN_unknown_word_7",
+      "language_code": "hi-IN",
+      "category": "unknown_word",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 20.55238599950826,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "hi-IN_hybrid_known_unknown_8",
+      "language_code": "hi-IN",
+      "category": "hybrid_known_unknown",
+      "speaker": "simran_en_customer",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "mod_hi",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 27.357554999980493,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "hi-IN_confusable_query_9",
+      "language_code": "hi-IN",
+      "category": "confusable_query",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "conf_hi"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_left"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 26.711801999226736,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.03615949576391886,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "hi-IN_paused_combo_1",
+      "language_code": "hi-IN",
+      "category": "paused_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "decoded_tokens": [
+        "mod_hi",
+        "act_hi"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.6533753420625413,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 44.3792369997027,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.3705495722943662,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "te-IN_isolated_action_1",
+      "language_code": "te-IN",
+      "category": "isolated_action",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "act_te"
+      ],
+      "expected_actions": [
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.6729715498744464,
+      "ast_repr": "action(move_right)",
+      "latency_ms": 37.67009900002449,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.12917646159891238,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "te-IN_isolated_modifier_2",
+      "language_code": "te-IN",
+      "category": "isolated_modifier",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_te"
+      ],
+      "decoded_tokens": [
+        "mod_te"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "parse_error: Postfix modifier 'mod_te' requires a preceding action",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 45.960286000081396,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.3631752689068738,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "te-IN_continuous_combo_3",
+      "language_code": "te-IN",
+      "category": "continuous_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "mod_te",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "ambiguous_runner_up_margin",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 51.490457999534556,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0214040295789496,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "te-IN_continuous_combo_4",
+      "language_code": "te-IN",
+      "category": "continuous_combo",
+      "speaker": "simran_en_customer",
+      "pace": 1.08,
+      "expected_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "act_te"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 36.93623099934484,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.09901690863239587,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "te-IN_reversed_combo_5",
+      "language_code": "te-IN",
+      "category": "reversed_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "act_te",
+        "mod_te"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "ambiguous_runner_up_margin",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 45.070050000504125,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.0,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "te-IN_reversed_combo_6",
+      "language_code": "te-IN",
+      "category": "reversed_combo",
+      "speaker": "simran_en_customer",
+      "pace": 0.95,
+      "expected_tokens": [
+        "act_te",
+        "mod_te"
+      ],
+      "decoded_tokens": [
+        "act_te",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "below_accept_threshold",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 42.31408600026043,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.07595132483103695,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "te-IN_unknown_word_7",
+      "language_code": "te-IN",
+      "category": "unknown_word",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "<UNKNOWN>",
+        "conf_te"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 21.275600999615563,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "te-IN_hybrid_known_unknown_8",
+      "language_code": "te-IN",
+      "category": "hybrid_known_unknown",
+      "speaker": "simran_en_customer",
+      "pace": 1.0,
+      "expected_tokens": null,
+      "decoded_tokens": [
+        "mod_te",
+        "<UNKNOWN>",
+        "<UNKNOWN>"
+      ],
+      "expected_actions": null,
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": false,
+      "reject_reason": "unmatched_garbage_span",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 41.749787000298966,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.0,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "te-IN_confusable_query_9",
+      "language_code": "te-IN",
+      "category": "confusable_query",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "conf_te"
+      ],
+      "decoded_tokens": [
+        "<UNKNOWN>"
+      ],
+      "expected_actions": [
+        "move_left"
+      ],
+      "actual_actions": [],
+      "accepted": false,
+      "expect_accepted": true,
+      "reject_reason": "ambiguous_runner_up_margin",
+      "overall_confidence": 0.0,
+      "ast_repr": null,
+      "latency_ms": 28.99480699943524,
+      "token_match": false,
+      "exec_match": false,
+      "passed": false,
+      "min_margin": 0.01801963475811008,
+      "condition": "3shot_with_confusable"
+    },
+    {
+      "sample_id": "te-IN_paused_combo_1",
+      "language_code": "te-IN",
+      "category": "paused_combo",
+      "speaker": "ishita_hi_devotional",
+      "pace": 1.0,
+      "expected_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "decoded_tokens": [
+        "mod_te",
+        "act_te"
+      ],
+      "expected_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "actual_actions": [
+        "move_right",
+        "move_right"
+      ],
+      "accepted": true,
+      "expect_accepted": true,
+      "reject_reason": null,
+      "overall_confidence": 0.5725813027403571,
+      "ast_repr": "repeat(2, action(move_right))",
+      "latency_ms": 55.870034999315976,
+      "token_match": true,
+      "exec_match": true,
+      "passed": true,
+      "min_margin": 0.129176526333465,
+      "condition": "3shot_with_confusable"
+    }
+  ]
+}

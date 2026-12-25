@@ -1,0 +1,9 @@
+# SWARA — Gate Decisions Log
+
+| Gate | Date | Decision | Conditions & Rationale | Approved By |
+| :--- | :--- | :--- | :--- | :--- |
+| **Phase 00 -> Phase 01** | `2026-12-26` | **Conditional Approval** | Architecture approved subject to 10 mandatory corrections: (1) compress schedule to Dec 30 deadline; (2) functional end-to-end MVP before advanced optimizations; (3) verify exact model checkpoints/licenses/sizes/ONNX compatibility; (4) implement simple MFCC-DTW baseline prior to SSL connected-word decoder; (5) mark all accuracy/latency/RAM figures as unverified targets; (6) verify Sarvam beta/API access without assuming availability; (7) test vocabulary interference rather than claiming zero forgetting; (8) enforce `.gitignore` protection for keys, audio, weights, and local envs; (9) prioritize real human speech and report synthetic separately; (10) verify all citations against original papers. | Project Lead |
+| **Phase 01 -> Phase 02** | *Pending* | **Open Gate** | Requires working `uv` environment, unit-tested `AudioPreprocessor` + `MFCCExtractor` + `VocabularyMemory` + `ConnectedWordDecoder` + `CompositionalParser` + `VirtualGridExecutor`, and passing end-to-end CLI demonstration of `Lumo`, `Veko`, `Veko Lumo`, and `<UNKNOWN>` rejection. | *Pending* |
+| **Phase 02 -> Phase 03** | *Pending* | **Open Gate** | Requires `mHuBERT-147` ONNX FP32 backbone integrated behind `FeatureExtractor`, measured CPU latency & RSS on Core Ultra 5 125H, and initial vocabulary interference curve. | *Pending* |
+| **Phase 03 -> Phase 04** | *Pending* | **Open Gate** | Requires leakage-checked real-human speech benchmark results (B1–B3, plus B4 & separate synthetic report if Sarvam API verified). | *Pending* |
+| **Phase 04 -> Freeze** | *Pending* | **Open Gate** | Requires working Web Voice Studio UI + Playwright verification + clean `pytest`/`ruff`/`.gitignore` leak audit prior to Dec 30 submission. | *Pending* |
